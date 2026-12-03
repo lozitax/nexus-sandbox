@@ -3,9 +3,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import pytest  # noqa: E402
-
-from calcul import moyenne, somme_paire  # noqa: E402
+import pytest
+from calcul import moyenne, somme_paire
 
 
 def test_liste_vide():
