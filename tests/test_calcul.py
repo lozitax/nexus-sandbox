@@ -3,7 +3,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from calcul import somme_paire  # noqa: E402
+import pytest
+from calcul import moyenne, somme_paire
 
 
 def test_liste_vide():
@@ -26,3 +27,20 @@ def test_liste_avec_zero():
 
 def test_nombres_negatifs():
     assert somme_paire([-2, -3, -4, 5, 0]) == -6
+
+
+def test_moyenne_simple():
+    assert moyenne([1, 2, 3, 4]) == 2.5
+
+
+def test_moyenne_un_element():
+    assert moyenne([7.5]) == 7.5
+
+
+def test_moyenne_negatifs():
+    assert moyenne([-2, 2, -4, 4]) == 0
+
+
+def test_moyenne_liste_vide():
+    with pytest.raises(ValueError):
+        moyenne([])

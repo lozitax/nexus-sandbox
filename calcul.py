@@ -12,3 +12,20 @@ def somme_paire(nombres: list[int]) -> int:
         ou ne contient aucun nombre pair.
     """
     return sum(n for n in nombres if n % 2 == 0)
+
+
+def moyenne(nombres: list[float]) -> float:
+    """Renvoie la moyenne arithmétique de la liste.
+
+    Args:
+        nombres: liste de nombres.
+
+    Returns:
+        La moyenne des nombres.
+
+    Raises:
+        ValueError: si la liste est vide.
+    """
+    if not nombres:
+        raise ValueError("la liste ne doit pas être vide")
+    return sum(nombres) / len(nombres)
