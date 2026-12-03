@@ -18,5 +18,11 @@ def test_melange():
     assert somme_paire([1, 2, 3, 4, 5, 6]) == 12
 
 
+def test_liste_avec_zero():
+    # 0 est pair et ne change pas la somme
+    assert somme_paire([0, 1, 2, 3]) == 2
+    assert somme_paire([0]) == 0
+
+
 def test_nombres_negatifs():
     assert somme_paire([-2, -3, -4, 5, 0]) == -6
