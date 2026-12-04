@@ -29,3 +29,25 @@ def moyenne(nombres: list[float]) -> float:
     if not nombres:
         raise ValueError("la liste ne doit pas être vide")
     return sum(nombres) / len(nombres)
+
+
+def mediane(nombres: list[float]) -> float:
+    """Renvoie la médiane de la liste.
+
+    Args:
+        nombres: liste de nombres, dans n'importe quel ordre.
+
+    Returns:
+        La valeur centrale de la liste triée, ou la moyenne des deux
+        valeurs centrales si le nombre d'éléments est pair.
+
+    Raises:
+        ValueError: si la liste est vide.
+    """
+    if not nombres:
+        raise ValueError("la liste ne doit pas être vide")
+    triees = sorted(nombres)
+    milieu = len(triees) // 2
+    if len(triees) % 2 == 1:
+        return triees[milieu]
+    return (triees[milieu - 1] + triees[milieu]) / 2

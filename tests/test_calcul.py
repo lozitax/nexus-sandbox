@@ -4,7 +4,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest
-from calcul import moyenne, somme_paire
+from calcul import mediane, moyenne, somme_paire
 
 
 def test_liste_vide():
@@ -44,3 +44,36 @@ def test_moyenne_negatifs():
 def test_moyenne_liste_vide():
     with pytest.raises(ValueError):
         moyenne([])
+
+
+def test_mediane_impaire():
+    assert mediane([1, 2, 3]) == 2
+
+
+def test_mediane_paire():
+    assert mediane([1, 2, 3, 4]) == 2.5
+
+
+def test_mediane_non_triee():
+    assert mediane([9, 1, 5, 3, 7]) == 5
+    assert mediane([4, 1, 3, 2]) == 2.5
+
+
+def test_mediane_un_element():
+    assert mediane([7.5]) == 7.5
+
+
+def test_mediane_negatifs():
+    assert mediane([-5, -1, -3]) == -3
+    assert mediane([-4, -2, 2, 4]) == 0
+
+
+def test_mediane_liste_vide():
+    with pytest.raises(ValueError):
+        mediane([])
+
+
+def test_mediane_ne_modifie_pas_la_liste():
+    donnees = [3, 1, 2]
+    mediane(donnees)
+    assert donnees == [3, 1, 2]
