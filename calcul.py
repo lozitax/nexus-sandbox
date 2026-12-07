@@ -1,5 +1,7 @@
 """Fonctions de calcul simples."""
 
+import math
+
 
 def somme_paire(nombres: list[int]) -> int:
     """Renvoie la somme des nombres pairs de la liste.
@@ -51,3 +53,20 @@ def mediane(nombres: list[float]) -> float:
     if len(triees) % 2 == 1:
         return triees[milieu]
     return (triees[milieu - 1] + triees[milieu]) / 2
+
+
+def ecart_type(nombres: list[float]) -> float:
+    """Renvoie l'écart type de population de la liste.
+
+    Args:
+        nombres: liste de nombres.
+
+    Returns:
+        La racine carrée de la variance (division par n, pas n - 1).
+
+    Raises:
+        ValueError: si la liste est vide.
+    """
+    m = moyenne(nombres)
+    variance = sum((n - m) ** 2 for n in nombres) / len(nombres)
+    return math.sqrt(variance)
