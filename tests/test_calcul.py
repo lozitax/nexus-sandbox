@@ -4,7 +4,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest
-from calcul import mediane, moyenne, somme_paire
+from calcul import ecart_type, mediane, moyenne, somme_paire
 
 
 def test_liste_vide():
@@ -77,3 +77,28 @@ def test_mediane_ne_modifie_pas_la_liste():
     donnees = [3, 1, 2]
     mediane(donnees)
     assert donnees == [3, 1, 2]
+
+
+def test_ecart_type_simple():
+    assert ecart_type([2, 4, 4, 4, 5, 5, 7, 9]) == 2
+
+
+def test_ecart_type_valeurs_identiques():
+    assert ecart_type([5, 5, 5]) == 0
+
+
+def test_ecart_type_un_element():
+    assert ecart_type([3.5]) == 0
+
+
+def test_ecart_type_negatifs():
+    assert ecart_type([-1, 1]) == 1
+
+
+def test_ecart_type_non_entier():
+    assert ecart_type([1, 2, 3, 4]) == pytest.approx(1.118033988749895)
+
+
+def test_ecart_type_liste_vide():
+    with pytest.raises(ValueError):
+        ecart_type([])
