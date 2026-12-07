@@ -55,6 +55,23 @@ def mediane(nombres: list[float]) -> float:
     return (triees[milieu - 1] + triees[milieu]) / 2
 
 
+def etendue(nombres: list[float]) -> float:
+    """Renvoie l'écart entre le maximum et le minimum de la liste.
+
+    Args:
+        nombres: liste de nombres.
+
+    Returns:
+        max(nombres) - min(nombres).
+
+    Raises:
+        ValueError: si la liste est vide.
+    """
+    if not nombres:
+        raise ValueError("la liste ne doit pas être vide")
+    return max(nombres) - min(nombres)
+
+
 def ecart_type(nombres: list[float]) -> float:
     """Renvoie l'écart type de population de la liste.
 

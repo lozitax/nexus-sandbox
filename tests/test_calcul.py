@@ -4,7 +4,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest
-from calcul import ecart_type, mediane, moyenne, somme_paire
+from calcul import ecart_type, etendue, mediane, moyenne, somme_paire
 
 
 def test_liste_vide():
@@ -76,6 +76,42 @@ def test_mediane_liste_vide():
 def test_mediane_ne_modifie_pas_la_liste():
     donnees = [3, 1, 2]
     mediane(donnees)
+    assert donnees == [3, 1, 2]
+
+
+def test_etendue_simple():
+    assert etendue([1, 5, 3]) == 4
+
+
+def test_etendue_non_triee():
+    assert etendue([9, 1, 5, 3, 7]) == 8
+
+
+def test_etendue_un_element():
+    assert etendue([7.5]) == 0
+
+
+def test_etendue_valeurs_identiques():
+    assert etendue([4, 4, 4]) == 0
+
+
+def test_etendue_negatifs():
+    assert etendue([-5, -1]) == 4
+    assert etendue([-3, 2]) == 5
+
+
+def test_etendue_flottants():
+    assert etendue([0.1, 0.4, 0.2]) == pytest.approx(0.3)
+
+
+def test_etendue_liste_vide():
+    with pytest.raises(ValueError):
+        etendue([])
+
+
+def test_etendue_ne_modifie_pas_la_liste():
+    donnees = [3, 1, 2]
+    etendue(donnees)
     assert donnees == [3, 1, 2]
 
 
