@@ -3,6 +3,10 @@
 import re
 import unicodedata
 
+_TRANSLITTERATION = str.maketrans(
+    {"œ": "oe", "æ": "ae", "ß": "ss", "ø": "o", "ł": "l", "đ": "d"}
+)
+
 
 def slugify(texte: str) -> str:
     """Transforme un texte en slug : minuscules, sans accents, séparé par des tirets.
@@ -18,6 +22,7 @@ def slugify(texte: str) -> str:
     """
     if not isinstance(texte, str):
         raise TypeError("texte doit être une str")
-    decompose = unicodedata.normalize("NFKD", texte.lower())
+    minuscules = texte.lower().translate(_TRANSLITTERATION)
+    decompose = unicodedata.normalize("NFKD", minuscules)
     sans_accents = "".join(c for c in decompose if not unicodedata.combining(c))
     return re.sub(r"[^a-z0-9]+", "-", sans_accents).strip("-")

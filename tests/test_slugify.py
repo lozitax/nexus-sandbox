@@ -39,6 +39,38 @@ def test_chiffres_conserves():
     assert slugify("Top 10") == "top-10"
 
 
+@pytest.mark.parametrize(
+    ("texte", "attendu"),
+    [
+        ("œuvre", "oeuvre"),
+        ("Cœur", "coeur"),
+        ("Straße", "strasse"),
+        ("Łódź", "lodz"),
+        ("Æon", "aeon"),
+        ("Øresund", "oresund"),
+        ("Đorđe", "dorde"),
+    ],
+)
+def test_lettres_sans_decomposition(texte, attendu):
+    assert slugify(texte) == attendu
+
+
+def test_apostrophe_typographique_separe():
+    assert slugify("l’été") == "l-ete"
+
+
+def test_script_non_latin_donne_vide():
+    assert slugify("日本語") == ""
+
+
+def test_compatibilite():
+    assert slugify("ﬁn ①") == "fin-1"
+
+
+def test_underscore_est_un_separateur():
+    assert slugify("a_b") == "a-b"
+
+
 @pytest.mark.parametrize("valeur", [None, 42, b"abc", ["a"]])
 def test_entree_non_str(valeur):
     with pytest.raises(TypeError):
